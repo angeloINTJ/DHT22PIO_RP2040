@@ -5,6 +5,7 @@
 # Classes (KEYWORD1 — orange in Arduino IDE)
 DHTBus	KEYWORD1
 DHT22PIO	KEYWORD1
+DHT11PIO	KEYWORD1
 
 # Methods (KEYWORD2 — brown)
 begin	KEYWORD2

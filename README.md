@@ -1,8 +1,8 @@
 # DHT22PIO_RP2040
 
-**Hardware-accelerated DHT22 library for the Raspberry Pi Pico / Pico W.**
+**Hardware-accelerated DHT sensor library for the Raspberry Pi Pico / Pico W.**
 
-The entire DHT22 protocol — wake-up pulse, sensor handshake, and 40-bit data capture — is offloaded to the RP2040's PIO coprocessor. Fully non-blocking, zero bit-banging, zero `delayMicroseconds()`, zero interrupts.
+Supports **DHT22 (AM2302)**, **DHT21 (AM2301)**, and **DHT11** sensors. The entire 1-Wire protocol — wake-up pulse, sensor handshake, and 40-bit data capture — is offloaded to the RP2040's PIO coprocessor. Fully non-blocking, zero bit-banging, zero `delayMicroseconds()`, zero interrupts.
 
 ---
 
@@ -18,12 +18,24 @@ The entire DHT22 protocol — wake-up pulse, sensor handshake, and 40-bit data c
 - **Structured error states** — state machine with IDLE, WAITING_PIO, DATA_READY, ERROR_TIMEOUT, ERROR_CHECKSUM
 - **Minimal footprint** — 17 PIO instructions, lightweight C++ classes
 
+## Supported Sensors
+
+| Sensor | Class | Temp. Range | Humidity Range | Accuracy | Resolution |
+|--------|-------|-------------|----------------|----------|------------|
+| **DHT22 (AM2302)** | `DHT22PIO` | -40 ~ 80 °C | 0 ~ 99.9% RH | ±0.5 °C / ±2% RH | 0.1 °C / 0.1% |
+| **DHT21 (AM2301)** | `DHT22PIO` | -40 ~ 80 °C | 0 ~ 99.9% RH | ±0.5 °C / ±3% RH | 0.1 °C / 0.1% |
+| **DHT11** | `DHT11PIO` | 0 ~ 50 °C | 20 ~ 90% RH | ±2 °C / ±5% RH | 1 °C / 1% |
+
+> **Note:** DHT21 uses the exact same protocol and data format as DHT22 — simply use `DHT22PIO` for both.
+>
+> **Note:** The PIO wake-up pulse is ~1.56 ms (calibrated for DHT22 ≥1 ms). The DHT11 datasheet specifies ≥18 ms, but most DHT11 modules on the market tolerate the shorter pulse. If you get persistent `ERROR_TIMEOUT` with a DHT11, try a different module or switch to DHT22.
+
 ## Hardware Requirements
 
 | Component | Description |
 |-----------|-------------|
 | Raspberry Pi Pico / Pico W | RP2040-based board |
-| DHT22 (AM2302) | Temperature & humidity sensor |
+| DHT22 (AM2302), DHT21 (AM2301), or DHT11 | Temperature & humidity sensor |
 | 4.7 kΩ resistor | Pull-up between data line and 3.3V |
 
 ### Wiring Diagram
@@ -68,6 +80,8 @@ Open the Arduino IDE, go to **Sketch → Include Library → Manage Libraries...
 
 ## Quick Start
 
+### DHT22 / DHT21 (via `DHT22PIO`)
+
 ```cpp
 #include <DHTBus.h>
 #include <DHT22PIO.h>
@@ -84,6 +98,41 @@ void loop() {
     sensor.requestReading(15);
 
     while (sensor.getState() == DHT22PIO::WAITING_PIO) {
+        sensor.update();
+    }
+
+    float temp, hum;
+    if (sensor.getResults(temp, hum)) {
+        Serial.print(temp, 1);
+        Serial.print(" °C, ");
+        Serial.print(hum, 1);
+        Serial.println(" %RH");
+    } else {
+        sensor.reset();
+    }
+
+    delay(3000);
+}
+```
+
+### DHT11 (via `DHT11PIO`)
+
+```cpp
+#include <DHTBus.h>
+#include <DHT11PIO.h>
+
+DHTBus bus(pio0);
+DHT11PIO sensor(bus);
+
+void setup() {
+    Serial.begin(115200);
+    bus.begin(15);  // GP15
+}
+
+void loop() {
+    sensor.requestReading(15);
+
+    while (sensor.getState() == DHT11PIO::WAITING_PIO) {
         sensor.update();
     }
 
@@ -129,13 +178,14 @@ void loop() {
 
 ## Examples
 
-| Example | Description |
-|---------|-------------|
-| [BasicReading](examples/BasicReading/) | Minimal read loop — start here |
-| [MultiSensor](examples/MultiSensor/) | Multiple DHT22 on different pins with one PIO instance |
-| [NonBlockingRead](examples/NonBlockingRead/) | True async pattern with free CPU cycles |
-| [DiagnosticMode](examples/DiagnosticMode/) | State machine lifecycle and timing inspection |
-| [HeatIndex](examples/HeatIndex/) | Compute feels-like temperature (NOAA Rothfusz equation) |
+| Example | Sensor | Description |
+|---------|--------|-------------|
+| [BasicReading](examples/BasicReading/) | DHT22 / DHT21 | Minimal read loop — start here |
+| [DHT11](examples/DHT11/) | DHT11 | Basic DHT11 reading |
+| [MultiSensor](examples/MultiSensor/) | DHT22 / DHT21 | Multiple sensors on different pins with one PIO instance |
+| [NonBlockingRead](examples/NonBlockingRead/) | DHT22 / DHT21 | True async pattern with free CPU cycles |
+| [DiagnosticMode](examples/DiagnosticMode/) | DHT22 / DHT21 | State machine lifecycle and timing inspection |
+| [HeatIndex](examples/HeatIndex/) | DHT22 / DHT21 | Compute feels-like temperature (NOAA Rothfusz equation) |
 
 ## API Reference
 
@@ -151,7 +201,7 @@ bool avail = bus.hasData();  // Check RX FIFO
 uint32_t raw = bus.readFIFO(); // Pop one word from FIFO
 ```
 
-### DHT22PIO (Sensor Driver)
+### DHT22PIO (DHT22 / DHT21 Driver)
 
 ```cpp
 DHT22PIO sensor(bus);
@@ -163,6 +213,26 @@ DHT22PIO::State s = sensor.getState(); // Check progress
 sensor.reset();                     // Clear error state
 
 // Retrieve data (only valid when state == DATA_READY)
+float temp, hum;
+sensor.getResults(temp, hum);
+
+// Error reporting
+char msg[64];
+sensor.getLastErrorString(msg, sizeof(msg));
+```
+
+### DHT11PIO (DHT11 Driver)
+
+```cpp
+DHT11PIO sensor(bus);
+
+// Async read cycle (identical API to DHT22PIO)
+sensor.requestReading(pin);
+sensor.update();
+DHT11PIO::State s = sensor.getState();
+sensor.reset();
+
+// Retrieve data
 float temp, hum;
 sensor.getResults(temp, hum);
 

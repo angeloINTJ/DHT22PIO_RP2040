@@ -1,8 +1,11 @@
 /**
  * @file DHT22PIO.h
- * @brief Non-blocking DHT22 sensor driver over PIO-accelerated bus.
+ * @brief Non-blocking DHT22/DHT21 sensor driver over PIO-accelerated bus.
  *
- * Built on top of DHTBus, this class provides a complete DHT22 interface
+ * This driver is compatible with both DHT22 (AM2302) and DHT21 (AM2301)
+ * sensors — they share the same electrical protocol and 40-bit data format.
+ *
+ * Built on top of DHTBus, this class provides a complete DHT22/DHT21 interface
  * with an asynchronous state machine design: request a reading, poll
  * update() in your loop, and retrieve results when ready — the CPU is
  * never blocked waiting for the sensor.
@@ -15,9 +18,9 @@
  *   - Runtime pin switching for multi-sensor setups
  *   - Safe error reporting via snprintf()
  *
- * Wiring:
+ * Wiring (DHT22 / DHT21):
  * @code
- *   Pico GP pin ──┬── DHT22 Data (pin 2)
+ *   Pico GP pin ──┬── DHT22/DHT21 Data (pin 2)
  *                 │
  *                4.7kΩ
  *                 │

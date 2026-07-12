@@ -1,15 +1,15 @@
 /**
  * @file DHT22PIO_RP2040.h
- * @brief Convenience header — includes the complete DHT22PIO library.
+ * @brief Deprecated — use DHT_PIO_RP2040.h instead.
  *
- * Supported sensors:
- *   - DHT22 (AM2302) via DHT22PIO
- *   - DHT21 (AM2301) via DHT22PIO (identical protocol)
- *   - DHT11        via DHT11PIO
+ * This header is kept for backward compatibility with sketches written
+ * for v1.x of the library. It will be removed in v3.0.0.
+ *
+ * @deprecated Include <DHT_PIO_RP2040.h> instead.
  */
 
 #pragma once
 
-#include "DHTBus.h"
-#include "DHT22PIO.h"
-#include "DHT11PIO.h"
+#warning "DHT22PIO_RP2040.h is deprecated — include <DHT_PIO_RP2040.h> instead. This compatibility header will be removed in v3.0.0."
+
+#include "DHT_PIO_RP2040.h"

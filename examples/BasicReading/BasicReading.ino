@@ -31,7 +31,7 @@ void setup() {
     Serial.begin(115200);
     while (!Serial) { delay(10); }
 
-    Serial.println("=== DHT22PIO_RP2040 — Basic Reading ===\n");
+    Serial.println("=== DHT_PIO_RP2040 — Basic Reading ===\n");
 
     if (!bus.begin(SENSOR_PIN)) {
         Serial.println("FATAL: Could not initialize PIO (no free SM or memory).");

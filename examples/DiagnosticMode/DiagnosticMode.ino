@@ -34,7 +34,7 @@ void setup() {
     Serial.begin(115200);
     while (!Serial) { delay(10); }
 
-    Serial.println("=== DHT22PIO_RP2040 — Diagnostic Mode ===\n");
+    Serial.println("=== DHT_PIO_RP2040 — Diagnostic Mode ===\n");
 
     if (!bus.begin(SENSOR_PIN)) {
         Serial.println("FATAL: PIO init failed.");

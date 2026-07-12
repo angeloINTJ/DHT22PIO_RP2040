@@ -43,7 +43,7 @@ void setup() {
     Serial.begin(115200);
     while (!Serial) { delay(10); }
 
-    Serial.println("=== DHT22PIO_RP2040 — Multi-Sensor ===\n");
+    Serial.println("=== DHT_PIO_RP2040 — Multi-Sensor ===\n");
 
     if (!bus.begin(SENSOR_PINS[0])) {
         Serial.println("FATAL: PIO init failed.");

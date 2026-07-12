@@ -1,4 +1,4 @@
-# Contributing to DHT22PIO_RP2040
+# Contributing to DHT_PIO_RP2040
 
 Thank you for your interest in improving this library! Here's how to get started.
 
@@ -6,12 +6,12 @@ Thank you for your interest in improving this library! Here's how to get started
 
 ### Reporting Bugs
 
-- Use the [Bug Report](https://github.com/angeloINTJ/DHT22PIO_RP2040/issues/new?template=bug_report.md) issue template
+- Use the [Bug Report](https://github.com/angeloINTJ/DHT_PIO_RP2040/issues/new?template=bug_report.md) issue template
 - Include your board model, Arduino core version, and a minimal sketch to reproduce
 
 ### Suggesting Features
 
-- Use the [Feature Request](https://github.com/angeloINTJ/DHT22PIO_RP2040/issues/new?template=feature_request.md) issue template
+- Use the [Feature Request](https://github.com/angeloINTJ/DHT_PIO_RP2040/issues/new?template=feature_request.md) issue template
 - Explain the use case and expected behavior
 
 ### Submitting Code
@@ -50,7 +50,7 @@ Test:     adding or updating examples
 
 ## What We're Looking For
 
-- DHT11 support (different timing, 8-bit resolution)
+- ~~DHT11 support~~ ✅ Done in v2.0.0
 - Dew point calculation utility
 - Comfort level classification (dry / comfortable / humid)
 - Moving average / filtering utilities

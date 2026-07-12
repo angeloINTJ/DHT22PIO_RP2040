@@ -26,7 +26,7 @@ void setup() {
     Serial.begin(115200);
     while (!Serial) { delay(10); }
 
-    Serial.println("=== DHT22PIO_RP2040 — Non-Blocking Read ===");
+    Serial.println("=== DHT_PIO_RP2040 — Non-Blocking Read ===");
     Serial.println("The CPU stays free between readings.\n");
 
     if (!bus.begin(SENSOR_PIN)) {

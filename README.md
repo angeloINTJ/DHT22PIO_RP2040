@@ -1,4 +1,4 @@
-# DHT_PIO_RP2040
+# DHT22PIO_RP2040
 
 **Hardware-accelerated DHT sensor library for the Raspberry Pi Pico / Pico W.**
 
@@ -71,12 +71,14 @@ platform = raspberrypi
 board = pico
 framework = arduino
 lib_deps =
-    https://github.com/angeloINTJ/DHT_PIO_RP2040.git
+    https://github.com/angeloINTJ/DHT22PIO_RP2040.git
 ```
 
 ### Arduino Library Manager
 
-Open the Arduino IDE, go to **Sketch → Include Library → Manage Libraries...**, search for `DHT_PIO_RP2040` and click **Install**.
+Open the Arduino IDE, go to **Sketch → Include Library → Manage Libraries...**, search for `DHT22PIO_RP2040` and click **Install**.
+
+The Library Manager and the PlatformIO registry have version 1.0.0. It has the `DHT22PIO` class, which reads the DHT22 and the DHT21 (the two speak the same protocol). The `DHT11PIO` class is on `main` and comes with the next release: to use it now, install from this repository, as a `.zip` or with the `lib_deps` line above.
 
 ## Quick Start
 

@@ -50,7 +50,6 @@ Test:     adding or updating examples
 
 ## What We're Looking For
 
-- ~~DHT11 support~~ ✅ Done in v2.0.0
 - Dew point calculation utility
 - Comfort level classification (dry / comfortable / humid)
 - Moving average / filtering utilities

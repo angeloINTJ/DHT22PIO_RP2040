@@ -78,7 +78,7 @@ lib_deps =
 
 Open the Arduino IDE, go to **Sketch → Include Library → Manage Libraries...**, search for `DHT22PIO_RP2040` and click **Install**.
 
-The Library Manager and the PlatformIO registry have version 1.0.0. It has the `DHT22PIO` class, which reads the DHT22 and the DHT21 (the two speak the same protocol). The `DHT11PIO` class is on `main` and comes with the next release: to use it now, install from this repository, as a `.zip` or with the `lib_deps` line above.
+The Library Manager and the PlatformIO registry have version 1.0.0 (as of 2026-12-16). That version has the `DHT22PIO` class, which reads the DHT22 and the DHT21 (the two speak the same protocol). The `DHT11PIO` class is on `main` and comes with the next release: to use it now, install from this repository, as a `.zip` or with the `lib_deps` line above.
 
 ## Quick Start
 
